@@ -1,0 +1,21 @@
+/* DarkTheme: собственная адаптация темы из Code.Makery, часть 4. */
+.root { -fx-font-family: "Segoe UI"; -fx-font-size: 14px; -fx-base: #292929; -fx-background: #1d1d1d; -fx-accent: #167da5; -fx-focus-color: #36a5cf; -fx-faint-focus-color: transparent; }
+.background, .dialog-pane { -fx-background-color: #1d1d1d; }
+.label { -fx-text-fill: #bfc5ca; }
+.label-bright { -fx-text-fill: white; }
+.label-header { -fx-font-size: 23px; -fx-text-fill: white; -fx-font-weight: bold; }
+.section-title { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: white; }
+.table-view { -fx-background-color: #242424; -fx-control-inner-background: #242424; -fx-control-inner-background-alt: #292929; -fx-table-cell-border-color: transparent; -fx-border-color: #424242; }
+.table-view .column-header-background, .table-view .column-header, .table-view .filler { -fx-background-color: #333333; }
+.table-view .column-header .label { -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-padding: 8; }
+.table-row-cell { -fx-cell-size: 34px; }
+.table-cell { -fx-text-fill: #eeeeee; -fx-padding: 6 8; }
+.table-row-cell:filled:selected { -fx-background-color: #167da5; }
+.button { -fx-background-color: #292929; -fx-border-color: #aeb4ba; -fx-border-width: 1.5; -fx-background-radius: 0; -fx-text-fill: white; -fx-padding: 8 22; }
+.button:hover { -fx-background-color: #414141; }
+.button:pressed { -fx-background-color: #535353; }
+.button:default, .accent-button { -fx-background-color: #167da5; -fx-border-color: #36a5cf; }
+.button:disabled { -fx-opacity: 0.4; }
+.text-field { -fx-background-color: #343434; -fx-text-fill: white; -fx-border-color: #737373; -fx-padding: 8; }
+.text-field:focused { -fx-border-color: #36a5cf; }
+.dialog-pane .header-panel { -fx-background-color: #292929; }

@@ -1,0 +1,1 @@
+module com.example.lab7 { requires javafx.controls; requires javafx.fxml; requires java.prefs; requires java.xml; requires jakarta.xml.bind; requires org.glassfish.jaxb.runtime; exports com.example.lab7; opens com.example.lab7 to javafx.fxml, jakarta.xml.bind; }
