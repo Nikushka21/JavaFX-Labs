@@ -1,0 +1,2 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<nav class="navbar navbar-dark bg-primary"><div class="container-fluid"><a class="navbar-brand" href="<%= request.getContextPath() %>/"><img src="images/students.svg" alt="Главная страница" width="80" height="80"></a><h2 class="text-white mb-0">Студенческая группа и студент</h2></div></nav>

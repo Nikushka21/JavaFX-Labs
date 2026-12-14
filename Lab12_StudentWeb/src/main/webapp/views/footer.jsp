@@ -1,0 +1,2 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<footer class="text-center py-3 px-3" style="background:#d7d7d7">Демонстрационное веб-приложение Java EE · Лабораторная работа 1.12 · Вариант 2 · 2026</footer>
