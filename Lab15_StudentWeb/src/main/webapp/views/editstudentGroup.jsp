@@ -1,0 +1,17 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студенческие группы</title><link rel="stylesheet" href="${pageContext.request.contextPath}/css/bootstrap.min.css"></head><body>
+<div class="container-fluid"><jsp:include page="/views/header.jsp"/>
+<c:if test="${param.added == '1'}"><div class="alert alert-success" role="status">Новая запись успешно добавлена.</div></c:if>
+<c:if test="${param.updated == '1'}"><div class="alert alert-success">Запись успешно изменена.</div></c:if>
+<c:if test="${param.deleted == '1'}"><div class="alert alert-success">Запись успешно удалена.</div></c:if>
+<c:if test="${param.deleteError == '1'}"><div class="alert alert-danger">Не удалось удалить запись. Проверьте связи между таблицами.</div></c:if>
+<div class="row g-0"><div class="col-12 border bg-light p-3"><h3>Список студенческих групп</h3><div class="table-responsive"><table class="table"><thead><tr><th scope="col">Код</th><th scope="col">Название группы</th><th scope="col">Факультет</th><th scope="col">Курс</th><th scope="col">Форма обучения</th></tr></thead><tbody><c:forEach var="item" items="${groups}"><tr><td><c:out value="${item.id}"/></td><td><c:out value="${item.groupName}"/></td><td><c:out value="${item.faculty}"/></td><td><c:out value="${item.course}"/></td><td><c:out value="${item.studyForm}"/></td></tr></c:forEach></tbody></table></div></div>
+<div class="col-12 border p-3"><form method="POST" action="${pageContext.request.contextPath}/editstudentGroup"><h3>${empty editing ? 'Новая группа' : 'Редактирование'}</h3><c:if test="${not empty error}"><div class="alert alert-danger"><c:out value="${error}"/></div></c:if><input type="hidden" name="action" value="${empty editing ? 'add' : 'update'}"><input type="hidden" name="id" value="${editing.id}"><div class="mb-3"><label class="form-label">Код записи</label><input class="form-control" value="${editing.id}" readonly></div><div class="mb-3"><label for="groupName" class="form-label">Название группы</label><input class="form-control" id="groupName" name="groupName" type="text" value="<c:out value='${editing.groupName}'/>" required></div>
+<div class="mb-3"><label for="faculty" class="form-label">Факультет</label><input class="form-control" id="faculty" name="faculty" type="text" value="<c:out value='${editing.faculty}'/>" required></div>
+<div class="mb-3"><label for="course" class="form-label">Курс</label><input class="form-control" id="course" name="course" type="number" value="<c:out value='${editing.course}'/>" required></div>
+<div class="mb-3"><label for="studyForm" class="form-label">Форма обучения</label><input class="form-control" id="studyForm" name="studyForm" type="text" value="<c:out value='${editing.studyForm}'/>" required></div>
+<button class="btn btn-primary" type="submit">${empty editing ? 'Добавить' : 'Сохранить'}</button> <c:if test="${not empty editing}"><a class="btn btn-secondary" href="${pageContext.request.contextPath}/studentGroup">Отмена</a></c:if></form></div></div>
+<jsp:include page="/views/footer.jsp"/></div><script src="${pageContext.request.contextPath}/js/jquery-3.6.0.min.js"></script><script src="${pageContext.request.contextPath}/js/bootstrap.bundle.min.js"></script></body></html>
